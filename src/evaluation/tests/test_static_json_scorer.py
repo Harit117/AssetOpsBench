@@ -386,13 +386,14 @@ def test_mode_response_checks_asset_id_and_domain_terms():
 @pytest.mark.parametrize(
     "model_value",
     [
+        "No. PMP42144 is not a pump; the tag is Unreliable.",
         {"verdict": "No. PMP42144 is not a pump; the tag is Unreliable."},
         ["No. PMP42144 is not a pump; the tag is Unreliable."],
     ],
-    ids=["dict", "list"],
+    ids=["string", "dict", "list"],
 )
 def test_mode_terms_match_case_insensitively_in_structured_values(model_value):
-    """Uppercase letters in a nested model value must not be dropped."""
+    """String, dict and list values score the same; uppercase IDs are kept."""
     score = evaluate_static_json(
         {"response": "No - tag PMP42144 is unreliable, so it is not a pump."},
         {"response": model_value},
